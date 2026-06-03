@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Laura Therisod | Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#282a36;--bg-card:#343746;--bg-card2:#44475a;
+  --accent:#bd93f9;--accent-dim:#9d74e0;
+  --text:#f8f8f2;--text-muted:#6272a4;
+  --border:rgba(189,147,249,0.15);--radius:12px;--transition:0.25s ease;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:16px}
+a{color:inherit;text-decoration:none}
+.container{width:100%;max-width:1100px;margin-inline:auto;padding-inline:1.25rem}
+
+/* HEADER */
+#header{position:sticky;top:0;z-index:100;background:rgba(40,42,54,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:box-shadow var(--transition)}
+#header.scrolled{box-shadow:0 4px 24px rgba(0,0,0,0.4)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding-block:1rem}
+.logo{display:flex;flex-direction:column;line-height:1.2}
+.logo-name{font-weight:700;font-size:1.05rem}
+.logo-role{font-size:0.72rem;color:var(--accent);font-weight:500;letter-spacing:.04em}
+#nav ul{list-style:none;display:flex;align-items:center;gap:.25rem}
+#nav a{display:block;padding:.4rem .9rem;border-radius:8px;font-size:.95rem;font-weight:500;color:var(--text-muted);transition:color var(--transition),background var(--transition)}
+#nav a:hover{color:var(--text);background:var(--bg-card2)}
+.nav-cta{color:var(--accent)!important;border:1px solid var(--border);border-radius:8px}
+.nav-cta:hover{background:rgba(189,147,249,.1)!important}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg-glow{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(189,147,249,.12) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:1;padding-block:8rem;animation:heroFadeIn .9s ease both}
+.hero-greeting{font-size:1.1rem;color:var(--text-muted);margin-bottom:.5rem;animation:fadeUp .6s ease both}
+.hero-name{font-size:clamp(2.4rem,8vw,4.5rem);font-weight:700;line-height:1.1;background:linear-gradient(135deg,var(--text) 40%,var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1.25rem;animation:fadeUp .7s .1s ease both}
+.hero-desc{max-width:560px;font-size:1.05rem;color:var(--text-muted);margin-bottom:2rem;animation:fadeUp .7s .2s ease both}
+.btn-primary{display:inline-block;background:var(--accent);color:#fff;font-weight:600;font-size:.95rem;padding:.75rem 2rem;border-radius:50px;transition:background var(--transition),transform var(--transition),box-shadow var(--transition);animation:fadeUp .7s .3s ease both}
+.btn-primary:hover{background:var(--accent-dim);transform:translateY(-2px);box-shadow:0 8px 24px rgba(189,147,249,.3)}
+
+/* SECTIONS */
+section{padding-block:5rem}
+.section-title{font-size:clamp(1.6rem,4vw,2rem);font-weight:700;margin-bottom:2.5rem;position:relative;display:inline-block}
+.section-title::after{content:'';display:block;margin-top:.4rem;height:3px;width:48px;background:var(--accent);border-radius:2px}
+
+/* SOBRE MÍ */
+.about-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;max-width:720px;color:var(--text-muted);font-size:1rem;line-height:1.8;transition:border-color var(--transition)}
+.about-card:hover{border-color:rgba(189,147,249,.35)}
+
+/* HABILIDADES */
+#habilidades{background:var(--bg-card)}
+.skills-grid{display:flex;flex-wrap:wrap;gap:.75rem}
+.skill-chip{display:inline-block;background:var(--bg-card2);border:1px solid var(--border);color:var(--text);font-size:.88rem;font-weight:500;padding:.45rem 1.1rem;border-radius:50px;cursor:default;transition:border-color var(--transition),color var(--transition),transform var(--transition)}
+.skill-chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* PROYECTOS */
+.projects-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.project-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;display:flex;flex-direction:column;gap:.75rem;position:relative;overflow:hidden}
+.project-card:hover{transform:translateY(-6px);border-color:rgba(189,147,249,.5);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.project-overlay{position:absolute;inset:0;background:rgba(189,147,249,.18);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s ease;border-radius:var(--radius)}
+.project-card:hover .project-overlay{opacity:1}
+.project-overlay span{color:#fff;font-weight:700;font-size:1rem;letter-spacing:.06em;background:rgba(189,147,249,.75);padding:.5rem 1.4rem;border-radius:50px;border:1px solid rgba(255,255,255,.25)}
+.project-header{display:flex;align-items:center;gap:.75rem}
+.project-icon{font-size:1.5rem}
+.project-card h3{font-size:1.1rem;font-weight:600}
+.project-card p{color:var(--text-muted);font-size:.93rem;flex:1}
+.project-link{color:var(--accent);font-size:.88rem;font-weight:600;transition:letter-spacing var(--transition);align-self:flex-start}
+.project-link:hover{letter-spacing:.03em}
+
+/* CONTACTO */
+#contacto{background:var(--bg-card)}
+.contact-desc{color:var(--text-muted);margin-bottom:2rem;font-size:1rem}
+.contact-links{display:flex;flex-wrap:wrap;gap:1rem}
+.contact-item{display:flex;align-items:center;gap:.75rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;font-size:.95rem;color:var(--text-muted);flex:1 1 240px;transition:color var(--transition),border-color var(--transition),transform var(--transition)}
+.contact-item:hover{color:var(--text);border-color:var(--accent);transform:translateX(4px)}
+.contact-icon{font-size:1.2rem}
+
+/* FOOTER */
+footer{padding-block:1.75rem;text-align:center;font-size:.85rem;color:var(--text-muted);border-top:1px solid var(--border)}
+
+/* ANIMACIONES */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroFadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container header-inner">
+    <div class="logo">
+      <span class="logo-name">Laura Therisod</span>
+      <span class="logo-role">Frontend Developer</span>
+    </div>
+    <nav id="nav">
+      <ul>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="hero">
+    <div class="container hero-content">
+      <p class="hero-greeting">👋 Hola, soy</p>
+      <h1 class="hero-name">Laura Therisod</h1>
+      <p class="hero-desc">Desarrollador Frontend apasionado por construir interfaces limpias, accesibles y con buena experiencia de usuario. Siempre aprendiendo.</p>
+      <a href="#contacto" class="btn-primary">Contactame</a>
+    </div>
+    <div class="hero-bg-glow"></div>
+  </section>
+
+  <section id="sobre-mi">
+    <div class="container">
+      <h2 class="section-title">Sobre mí</h2>
+      <div class="about-card reveal">
+        <p>Soy un desarrollador web con ganas de crecer en el mundo del frontend. Me interesa crear experiencias digitales que sean útiles, bonitas y fáciles de usar. Estoy en constante aprendizaje, explorando nuevas tecnologías y mejores prácticas. Cuando no estoy programando, me gusta leer sobre diseño UI/UX y contribuir a proyectos open source.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <div class="container">
+      <h2 class="section-title">Habilidades</h2>
+      <div class="skills-grid">
+        <span class="skill-chip reveal">HTML5</span>
+        <span class="skill-chip reveal">CSS3</span>
+        <span class="skill-chip reveal">JavaScript</span>
+        <span class="skill-chip reveal">Git</span>
+        <span class="skill-chip reveal">Responsive Design</span>
+        <span class="skill-chip reveal">Flexbox & Grid</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="container">
+      <h2 class="section-title">Proyectos</h2>
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-overlay"><span>Ver más</span></div>
+          <div class="project-header"><span class="project-icon">🛒</span><h3>Tienda Online</h3></div>
+          <p>Landing page de e-commerce con carrito de compras funcional, filtros por categoría y diseño responsive.</p>
+          <a href="#" class="project-link">Ver proyecto →</a>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-overlay"><span>Ver más</span></div>
+          <div class="project-header"><span class="project-icon">🌤️</span><h3>App del Clima</h3></div>
+          <p>Aplicación que consume una API pública para mostrar el clima actual y pronóstico de 5 días por ciudad.</p>
+          <a href="#" class="project-link">Ver proyecto →</a>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-overlay"><span>Ver más</span></div>
+          <div class="project-header"><span class="project-icon">✅</span><h3>Task Manager</h3></div>
+          <p>Gestor de tareas con CRUD completo, prioridades y almacenamiento en localStorage. Vanilla JS puro.</p>
+          <a href="#" class="project-link">Ver proyecto →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container">
+      <h2 class="section-title">Contacto</h2>
+      <p class="contact-desc">¿Tenés un proyecto en mente o querés charlar? ¡Escribime!</p>
+      <div class="contact-links">
+        <a href="mailto:lauratherisod@gmail.com" class="contact-item reveal"><span class="contact-icon">✉️</span>lauratherisod@gmail.com</a>
+        <a href="https://github.com/ltherisod" target="_blank" rel="noopener" class="contact-item reveal"><span class="contact-icon">🐙</span>github.com/ltherisod</a>
+        <a href="https://www.linkedin.com/in/lauramelisatherisod/" target="_blank" rel="noopener" class="contact-item reveal"><span class="contact-icon">💼</span>linkedin.com/in/lauramelisatherisod</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© <span id="yr"></span> Laura Therisod. Hecho con ❤️ y mucho café.</p>
+  </div>
+</footer>
+
+<script>
+// Año automático
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Header scroll
+const hdr = document.getElementById('header');
+window.addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 20), {passive:true});
+
+// Nav active
+const secs = document.querySelectorAll('main section[id]');
+const links = document.querySelectorAll('#nav a[href^="#"]');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  secs.forEach(s => { if (scrollY >= s.offsetTop - 120) cur = s.id; });
+  links.forEach(l => { l.style.color = l.getAttribute('href') === '#'+cur ? 'var(--accent)' : ''; });
+}, {passive:true});
+
+// Reveal
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, {threshold:.12});
+reveals.forEach((el, i) => {
+  el.style.transitionDelay = i * 60 + 'ms';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>

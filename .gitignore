@@ -1,0 +1,12 @@
+# Configuración local de Claude Code
+.claude/
+
+# Dependencias
+node_modules/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
